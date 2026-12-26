@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-DOCKER_IMAGE="<YOUR_DOCKERHUB_USERNAME>/cloud-telemetry-app:latest"
+DOCKER_IMAGE="ashishj987/cloud-telemetry-app:latest"
 
 echo "Pulling latest Docker image: $DOCKER_IMAGE"
 docker pull "$DOCKER_IMAGE"
