@@ -1,12 +1,23 @@
 version: 0.0
 os: linux
 
+files:
+  - source: /
+    destination: /opt/cloud-telemetry-app
+
+permissions:
+  - object: /opt/cloud-telemetry-app
+    pattern: "*.sh"
+    owner: root
+    group: root
+    mode: 755
+
 hooks:
   ApplicationStop:
-    - location: scripts/stop_container.sh
+    - location: stop_container.sh
       timeout: 300
       runas: root
-  AfterInstall:
-    - location: scripts/start_container.sh
+  ApplicationStart:
+    - location: start_container.sh
       timeout: 300
       runas: root
